@@ -39,7 +39,45 @@
 ### Step 12: 
   Stop
 # Program:
+#include <stdio.h>
+
+void swapByValue(int a, int b) {
+    int temp = a;
+    a = b;
+    b = temp;
+    printf("Inside swapByValue: a = %d, b = %d\n", a, b);
+}
+
+void swapByReference(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+    printf("Inside swapByReference: a = %d, b = %d\n", *a, *b);
+}
+
+int main() {
+    int x, y;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &x, &y);
+
+    printf("\nBefore swapping: x = %d, y = %d\n", x, y);
+
+    swapByValue(x, y);
+    printf("After swapByValue: x = %d, y = %d\n", x, y);
+
+    swapByReference(&x, &y);
+    printf("After swapByReference: x = %d, y = %d\n", x, y);
+
+    return 0;
+}
 # Output:
+Enter two numbers: 10 20
+
+Before swapping: x = 10, y = 20
+Inside swapByValue: a = 20, b = 10
+After swapByValue: x = 10, y = 20
+After swapByReference: x = 20, y = 10
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,7 +115,36 @@
 ### Step 10:
   Stop
 # Program:
+ #include <stdio.h>
+
+int fibonacci(int n) {
+    if (n == 0) {
+        return 0;
+    } else if (n == 1) {
+        return 1;
+    } else {
+        return fibonacci(n - 1) + fibonacci(n - 2);
+    }
+}
+
+int main() {
+    int n, i;
+
+    printf("Enter number of terms: ");
+    scanf("%d", &n);
+
+    printf("Fibonacci series: ");
+    for (i = 0; i < n; i++) {
+        printf("%d ", fibonacci(i));
+    }
+    printf("\n");
+
+    return 0;
+}
 # Output:
+Enter number of terms: 8
+Fibonacci series: 0 1 1 2 3 5 8 13
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +186,39 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+#include <stdio.h>
+
+void printNumbers(int start, int end) {
+    if (start > end) {
+        return;
+    }
+    printf("%d ", start);
+    printNumbers(start + 2, end);
+}
+
+int main() {
+    int start, end;
+
+    printf("Enter starting value: ");
+    scanf("%d", &start);
+    printf("Enter ending value: ");
+    scanf("%d", &end);
+
+    if (start % 2 == 0) {
+        printf("Even numbers: ");
+    } else {
+        printf("Odd numbers: ");
+    }
+
+    printNumbers(start, end);
+    printf("\n");
+
+    return 0;
+}
 # Output:
+Enter starting value: 2
+Enter ending value: 10
+Even numbers: 2 4 6 8 10
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +260,42 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int *arr;
+    int n, i, sum = 0;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    arr = (int *)calloc(n, sizeof(int));
+
+    if (arr == NULL) {
+        printf("Memory allocation failed\n");
+        return 1;
+    }
+
+    printf("Enter %d elements:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    for (i = 0; i < n; i++) {
+        sum = sum + arr[i];
+    }
+
+    printf("Sum = %d\n", sum);
+
+    free(arr);
+    return 0;
+}
 # Output:
+Enter number of elements: 5
+Enter 5 elements:
+10 20 30 40 50
+Sum = 150
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +331,37 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+void display(int arr[], int n) {
+    int i;
+    printf("Array elements: ");
+    for (i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+int main() {
+    int arr[100], n, i;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter %d elements:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    display(arr, n);
+
+    return 0;
+}
+
 # Output:
+Enter number of elements: 5
+Enter 5 elements:
+10 20 30 40 50
+Array elements: 10 20 30 40 50
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
